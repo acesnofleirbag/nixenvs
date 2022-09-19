@@ -1,4 +1,8 @@
-let pkgs = import <nixpkgs> {};
+let pkgs = import <nixpkgs> {
+  config = {
+    allowUnfree = true; 
+  };
+};
 
 in pkgs.mkShell {
   name = "nix-node";
@@ -7,5 +11,6 @@ in pkgs.mkShell {
     nodejs-14_x
     nodePackages.typescript
     nodePackages.typescript-language-server
+    nodePackages.intelephense
   ];
 }
