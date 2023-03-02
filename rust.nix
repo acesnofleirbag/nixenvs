@@ -10,5 +10,6 @@ in pkgs.mkShell {
     rustfmt
     rust-analyzer
     clippy
+    gdb
   ];
 }
