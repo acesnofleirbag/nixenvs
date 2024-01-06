@@ -32,11 +32,28 @@
           rust-analyzer
           clippy
           gdb
+
+          # slint-ui required packages
+          wayland
+          libxkbcommon
+          fontconfig
+          xorg.libX11
+          xorg.libXcursor
+          xorg.libXrandr
+          xorg.libXi
+        ];
+        clang = [
+          gcc
+          glibc
+          clang-tools
         ];
       };
 
       makeShell = lang: deps: pkgs.mkShell {
         packages = deps;
+
+        # slint-ui required environment export
+        LD_LIBRARY_PATH = with pkgs; lib.makeLibraryPath deps;
 
         shellHook = ''
           echo "== ${lang} nix environment started =="
@@ -49,4 +66,5 @@
       devShells.${system} = builtins.mapAttrs makeShell envs;
     };
 }
+
 # https://tonyfinn.com/blog/nix-from-first-principles-flake-edition/nix-1-nix-guide-overview/
